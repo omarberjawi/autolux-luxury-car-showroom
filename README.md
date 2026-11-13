@@ -1,11 +1,11 @@
-<h1>🚘 AutoLux Premium Car Showroom</h1>
+<h1>AutoLux Premium Car Showroom</h1>
 
 <p>
   We are building a responsive
   website where visitors can explore and compare premium cars.
 </p>
 
-<h2>✨ Planned Features</h2>
+<h2>Planned Features</h2>
 <ul>
   <li>Browse cars and filter by brand or price</li>
   <li>View car photos and specifications</li>
@@ -20,7 +20,7 @@
   payments, or send real test-drive requests.
 </p>
 
-<h2>📄 Planned Pages</h2>
+<h2>Planned Pages</h2>
 <ol>
   <li>Home</li>
   <li>Our Cars</li>
@@ -31,7 +31,7 @@
   <li>Contact and Test Drive</li>
 </ol>
 
-<h2>🛠️ Technology</h2>
+<h2>Technology</h2>
 <p>
   We plan to use HTML, CSS, and JavaScript. The project will not use a backend
   or database. Car information and favorites will be handled on the front end.

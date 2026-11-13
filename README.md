@@ -1,7 +1,7 @@
 <h1>🚘 AutoLux Premium Car Showroom</h1>
 
 <p>
-  AutoLux is a COSC333-1 Web Programming project. We are building a responsive
+  We are building a responsive
   website where visitors can explore and compare premium cars.
 </p>
 

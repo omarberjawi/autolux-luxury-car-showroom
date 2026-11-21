@@ -2,65 +2,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AutoLux | Home</title>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>AutoLux | Luxury Car Showroom</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-<header id="header"></header>
+
+<header id="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">AUTO<span>LUX</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html">Our Cars</a>
+            <a href="compare.html">Compare</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="finance.html">Finance</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+</header>
 
 <section class="hero">
-  <div class="hero-content">
-    <p class="eyebrow">THE ART OF DRIVING</p>
-    <h1>DRIVE YOUR <span>DREAM</span></h1>
-    <p>Discover an exclusive collection of luxury and performance cars.</p>
-    <div class="hero-actions">
-      <a class="btn gold" href="cars.html">Explore Cars →</a>
-      <a class="btn outline" href="contact.html">Book a Test Drive</a>
+    <img src="images/porsche.jpg" alt="Luxury sports car" class="hero-image">
+
+    <div class="hero-content">
+        <p class="eyebrow">THE ART OF DRIVING</p>
+        <h1>DRIVE YOUR <span>DREAM</span></h1>
+        <p>Discover our exclusive collection of luxury and performance cars.</p>
+
+        <div class="hero-actions">
+            <a href="cars.html" class="btn gold">Explore Cars</a>
+            <a href="contact.html" class="btn outline">Book a Test Drive</a>
+        </div>
     </div>
-  </div>
 </section>
 
 <section class="section">
-  <div class="section-title">
-    <div>
-      <p class="eyebrow">OUR COLLECTION</p>
-      <h2>Featured Vehicles</h2>
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">OUR COLLECTION</p>
+            <h2>Featured Vehicles</h2>
+        </div>
+        <a href="cars.html" class="text-link">View All Cars</a>
     </div>
-    <a href="cars.html" class="text-link">View All →</a>
-  </div>
-  <div class="car-grid" id="featuredCars"></div>
+
+    <div class="car-grid">
+
+        <div class="car-card">
+            <img src="images/lamborghini.jpg" alt="Lamborghini Huracan">
+            <div class="car-body">
+                <h3>Lamborghini Huracan</h3>
+                <p class="car-price">$280,000</p>
+                <p>2023 | 640 HP</p>
+                <a href="details.html?id=1" class="btn gold">View Details</a>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="images/ferrari.jpg" alt="Ferrari 488 GTB">
+            <div class="car-body">
+                <h3>Ferrari 488 GTB</h3>
+                <p class="car-price">$310,000</p>
+                <p>2022 | 661 HP</p>
+                <a href="details.html?id=2" class="btn gold">View Details</a>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="images/porsche.jpg" alt="Porsche 911 Turbo S">
+            <div class="car-body">
+                <h3>Porsche 911 Turbo S</h3>
+                <p class="car-price">$230,000</p>
+                <p>2024 | 640 HP</p>
+                <a href="details.html?id=3" class="btn gold">View Details</a>
+            </div>
+        </div>
+
+    </div>
 </section>
 
-<section class="benefits section">
-  <h2>Why Choose AutoLux?</h2>
-  <div class="feature-grid">
-    <article class="feature">
-      <div class="feature-icon">◆</div>
-      <h3>Premium Selection</h3>
-      <p>Explore carefully selected luxury vehicles.</p>
-    </article>
-    <article class="feature">
-      <div class="feature-icon">★</div>
-      <h3>Luxury Experience</h3>
-      <p>A modern showroom experience from anywhere.</p>
-    </article>
-    <article class="feature">
-      <div class="feature-icon">◈</div>
-      <h3>Easy Comparison</h3>
-      <p>Compare performance, specifications and prices.</p>
-    </article>
-  </div>
+<section class="section benefits">
+    <p class="eyebrow">WHY AUTOLUX?</p>
+    <h2>Experience Luxury Like Never Before</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">◆</div>
+            <h3>Premium Collection</h3>
+            <p>Explore a selection of luxury and performance vehicles.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">★</div>
+            <h3>Exceptional Quality</h3>
+            <p>Discover detailed specifications for every vehicle.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">◈</div>
+            <h3>Easy Comparison</h3>
+            <p>Compare vehicles to find your perfect car.</p>
+        </div>
+
+    </div>
 </section>
 
-<section class="cta section">
-  <h2>YOUR NEXT JOURNEY STARTS HERE</h2>
-  <p>Find the perfect car for your lifestyle.</p>
-  <a href="cars.html" class="btn gold">Discover Our Collection</a>
+<section class="section cta">
+    <p class="eyebrow">FIND YOUR PERFECT CAR</p>
+    <h2>YOUR NEXT JOURNEY STARTS HERE</h2>
+    <p>Discover the vehicle that matches your lifestyle.</p>
+    <a href="cars.html" class="btn gold">Discover Collection</a>
 </section>
 
-<footer id="footer"></footer>
+<footer id="footer">
+    <h2>AUTO<span>LUX</span></h2>
+    <p>Experience Luxury, Performance and Elegance.</p>
+    <p>© 2026 AutoLux. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>

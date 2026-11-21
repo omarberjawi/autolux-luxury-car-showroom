@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Our Cars | AutoLux</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header id="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">AUTO<span>LUX</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html">Our Cars</a>
+            <a href="compare.html">Compare</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="finance.html">Finance</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<section class="page-hero">
+    <p class="eyebrow">EXPLORE OUR COLLECTION</p>
+    <h1>Our Luxury Cars</h1>
+    <p>Discover the perfect combination of luxury, power and elegance.</p>
+</section>
+
+<section class="section">
+
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">EXCLUSIVE VEHICLES</p>
+            <h2>Find Your Dream Car</h2>
+        </div>
+        <p id="carCount">6 Vehicles Available</p>
+    </div>
+
+    <div class="filter-bar">
+
+        <div class="filter-group">
+            <label for="searchCar">Search Cars</label>
+            <input type="text" id="searchCar" placeholder="Search by name or brand">
+        </div>
+
+        <div class="filter-group">
+            <label for="brandFilter">Brand</label>
+            <select id="brandFilter">
+                <option value="all">All Brands</option>
+                <option value="Lamborghini">Lamborghini</option>
+                <option value="Ferrari">Ferrari</option>
+                <option value="Porsche">Porsche</option>
+                <option value="Mercedes">Mercedes</option>
+                <option value="BMW">BMW</option>
+                <option value="Audi">Audi</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="priceFilter">Maximum Price</label>
+            <select id="priceFilter">
+                <option value="all">Any Price</option>
+                <option value="100000">Under $100,000</option>
+                <option value="200000">Under $200,000</option>
+                <option value="300000">Under $300,000</option>
+                <option value="500000">Under $500,000</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="sortCars">Sort By</label>
+            <select id="sortCars">
+                <option value="default">Default</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="newest">Newest First</option>
+                <option value="power">Highest Horsepower</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="car-grid" id="allCars">
+
+        <div class="car-card" data-id="1" data-brand="Lamborghini" data-price="280000" data-year="2023" data-hp="640">
+            <img src="images/lamborghini.jpg" alt="Lamborghini Huracan">
+            <div class="car-body">
+                <h3>Lamborghini Huracan</h3>
+                <p class="car-price">$280,000</p>
+                <p>2023 | 640 HP</p>
+                <a href="details.html?id=1" class="btn gold">View Details</a>
+                <button type="button" class="btn outline favorite-btn" data-id="1">♡ Favorite</button>
+            </div>
+        </div>
+
+        <div class="car-card" data-id="2" data-brand="Ferrari" data-price="310000" data-year="2022" data-hp="661">
+            <img src="images/ferrari.jpg" alt="Ferrari 488 GTB">
+            <div class="car-body">
+                <h3>Ferrari 488 GTB</h3>
+                <p class="car-price">$310,000</p>
+                <p>2022 | 661 HP</p>
+                <a href="details.html?id=2" class="btn gold">View Details</a>
+                <button type="button" class="btn outline favorite-btn" data-id="2">♡ Favorite</button>
+            </div>
+        </div>
+
+        <div class="car-card" data-id="3" data-brand="Porsche" data-price="230000" data-year="2024" data-hp="640">
+            <img src="images/porsche.jpg" alt="Porsche 911 Turbo S">
+            <div class="car-body">
+                <h3>Porsche 911 Turbo S</h3>
+                <p class="car-price">$230,000</p>
+                <p>2024 | 640 HP</p>
+                <a href="details.html?id=3" class="btn gold">View Details</a>
+                <button type="button" class="btn outline favorite-btn" data-id="3">♡ Favorite</button>
+            </div>
+        </div>
+
+        <div class="car-card" data-id="4" data-brand="Mercedes" data-price="180000" data-year="2024" data-hp="577">
+            <img src="images/mercedes.webp" alt="Mercedes AMG GT">
+            <div class="car-body">
+                <h3>Mercedes AMG GT</h3>
+                <p class="car-price">$180,000</p>
+                <p>2024 | 577 HP</p>
+                <a href="details.html?id=4" class="btn gold">View Details</a>
+                <button type="button" class="btn outline favorite-btn" data-id="4">♡ Favorite</button>
+            </div>
+        </div>
+
+        <div class="car-card" data-id="5" data-brand="BMW" data-price="145000" data-year="2023" data-hp="617">
+            <img src="images/bmw.jpg" alt="BMW M8 Competition">
+            <div class="car-body">
+                <h3>BMW M8 Competition</h3>
+                <p class="car-price">$145,000</p>
+                <p>2023 | 617 HP</p>
+                <a href="details.html?id=5" class="btn gold">View Details</a>
+                <button type="button" class="btn outline favorite-btn" data-id="5">♡ Favorite</button>
+            </div>
+        </div>
+
+        <div class="car-card" data-id="6" data-brand="Audi" data-price="165000" data-year="2023" data-hp="602">
+            <img src="images/audi.jpg" alt="Audi R8">
+            <div class="car-body">
+                <h3>Audi R8</h3>
+                <p class="car-price">$165,000</p>
+                <p>2023 | 602 HP</p>
+                <a href="details.html?id=6" class="btn gold">View Details</a>
+                <button type="button" class="btn outline favorite-btn" data-id="6">♡ Favorite</button>
+            </div>
+        </div>
+
+    </div>
+
+    <p id="noResults" style="display:none;text-align:center;">
+        No cars found. Try changing your search or filters.
+    </p>
+
+</section>
+
+<section class="section cta">
+    <p class="eyebrow">NEED HELP?</p>
+    <h2>FIND THE PERFECT VEHICLE</h2>
+    <p>Contact us to learn more about our luxury collection.</p>
+    <a href="contact.html" class="btn gold">Contact Us</a>
+</section>
+
+<footer id="footer">
+    <h2>AUTO<span>LUX</span></h2>
+    <p>Experience Luxury, Performance and Elegance.</p>
+    <p>© 2026 AutoLux. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Compare Cars | AutoLux</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header id="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">AUTO<span>LUX</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html">Our Cars</a>
+            <a href="compare.html">Compare</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="finance.html">Finance</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<section class="page-hero">
+    <p class="eyebrow">MAKE THE RIGHT CHOICE</p>
+    <h1>Compare Luxury Cars</h1>
+    <p>Compare your favorite vehicles and discover which one suits you best.</p>
+</section>
+
+<section class="section">
+
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">SIDE BY SIDE</p>
+            <h2>Select Your Vehicles</h2>
+        </div>
+    </div>
+
+    <div class="compare-select">
+
+        <div class="filter-group">
+            <label for="firstCar">First Car</label>
+            <select id="firstCar">
+                <option value="1">Lamborghini Huracan</option>
+                <option value="2">Ferrari 488 GTB</option>
+                <option value="3">Porsche 911 Turbo S</option>
+                <option value="4">Mercedes AMG GT</option>
+                <option value="5">BMW M8 Competition</option>
+                <option value="6">Audi R8</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="secondCar">Second Car</label>
+            <select id="secondCar">
+                <option value="1">Lamborghini Huracan</option>
+                <option value="2" selected>Ferrari 488 GTB</option>
+                <option value="3">Porsche 911 Turbo S</option>
+                <option value="4">Mercedes AMG GT</option>
+                <option value="5">BMW M8 Competition</option>
+                <option value="6">Audi R8</option>
+            </select>
+        </div>
+
+        <button type="button" id="compareBtn" class="btn gold">
+            Compare Cars
+        </button>
+
+    </div>
+
+    <div class="compare-grid">
+
+        <div class="compare-card">
+
+            <img src="images/lamborghini.jpg" id="firstImage1" alt="Lamborghini Huracan">
+            <img src="images/ferrari.jpg" id="firstImage2" alt="Ferrari 488 GTB" style="display:none;">
+            <img src="images/porsche.jpg" id="firstImage3" alt="Porsche 911 Turbo S" style="display:none;">
+            <img src="images/mercedes.webp" id="firstImage4" alt="Mercedes AMG GT" style="display:none;">
+            <img src="images/bmw.jpg" id="firstImage5" alt="BMW M8 Competition" style="display:none;">
+            <img src="images/audi.jpg" id="firstImage6" alt="Audi R8" style="display:none;">
+
+            <h2 id="firstName">Lamborghini Huracan</h2>
+            <p class="car-price" id="firstPrice">$280,000</p>
+
+        </div>
+
+        <div class="compare-card">
+
+            <img src="images/lamborghini.jpg" id="secondImage1" alt="Lamborghini Huracan" style="display:none;">
+            <img src="images/ferrari.jpg" id="secondImage2" alt="Ferrari 488 GTB">
+            <img src="images/porsche.jpg" id="secondImage3" alt="Porsche 911 Turbo S" style="display:none;">
+            <img src="images/mercedes.webp" id="secondImage4" alt="Mercedes AMG GT" style="display:none;">
+            <img src="images/bmw.jpg" id="secondImage5" alt="BMW M8 Competition" style="display:none;">
+            <img src="images/audi.jpg" id="secondImage6" alt="Audi R8" style="display:none;">
+
+            <h2 id="secondName">Ferrari 488 GTB</h2>
+            <p class="car-price" id="secondPrice">$310,000</p>
+
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table class="compare-table">
+
+            <thead>
+                <tr>
+                    <th>Specifications</th>
+                    <th id="firstTableName">Lamborghini Huracan</th>
+                    <th id="secondTableName">Ferrari 488 GTB</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Year</td>
+                    <td id="firstYear">2023</td>
+                    <td id="secondYear">2022</td>
+                </tr>
+
+                <tr>
+                    <td>Horsepower</td>
+                    <td id="firstHp">640 HP</td>
+                    <td id="secondHp">661 HP</td>
+                </tr>
+
+                <tr>
+                    <td>Engine</td>
+                    <td id="firstEngine">5.2L V10</td>
+                    <td id="secondEngine">3.9L V8</td>
+                </tr>
+
+                <tr>
+                    <td>Top Speed</td>
+                    <td id="firstSpeed">325 km/h</td>
+                    <td id="secondSpeed">330 km/h</td>
+                </tr>
+
+                <tr>
+                    <td>Transmission</td>
+                    <td id="firstTransmission">Automatic</td>
+                    <td id="secondTransmission">Automatic</td>
+                </tr>
+
+                <tr>
+                    <td>Fuel Type</td>
+                    <td id="firstFuel">Petrol</td>
+                    <td id="secondFuel">Petrol</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<section class="section cta">
+    <p class="eyebrow">FOUND YOUR FAVORITE?</p>
+    <h2>TAKE THE NEXT STEP</h2>
+    <p>Calculate your monthly payments or book a test drive today.</p>
+    <a href="finance.html" class="btn gold">Calculate Financing</a>
+    <a href="contact.html" class="btn outline">Book a Test Drive</a>
+</section>
+
+<footer id="footer">
+    <h2>AUTO<span>LUX</span></h2>
+    <p>Experience Luxury, Performance and Elegance.</p>
+    <p>© 2026 AutoLux. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

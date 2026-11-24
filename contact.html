@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Contact | AutoLux</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header id="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">AUTO<span>LUX</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html">Our Cars</a>
+            <a href="compare.html">Compare</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="finance.html">Finance</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<section class="page-hero">
+    <p class="eyebrow">GET IN TOUCH</p>
+    <h1>Contact AutoLux</h1>
+    <p>Your journey toward luxury starts here.</p>
+</section>
+
+<section class="section">
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <p class="eyebrow">WE ARE HERE FOR YOU</p>
+            <h2>Visit Our Showroom</h2>
+
+            <p>
+                Our team is ready to help you find your dream car,
+                answer your questions and arrange a test drive.
+            </p>
+
+            <div class="contact-item">
+                <h3>Location</h3>
+                <p>Beirut, Lebanon</p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Phone</h3>
+                <p>
+                    <a href="tel:+96171510249">+961 71 510 249</a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p>
+                    <a href="mailto:contact@autolux.com">contact@autolux.com</a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Opening Hours</h3>
+                <p>Monday - Saturday</p>
+                <p>9:00 AM - 7:00 PM</p>
+                <p>Sunday: Closed</p>
+            </div>
+
+            <img src="images/porsche.jpg" alt="AutoLux Luxury Car" class="contact-image">
+
+        </div>
+
+        <div class="contact-form">
+
+            <p class="eyebrow">EXPERIENCE THE DIFFERENCE</p>
+            <h2>Book a Test Drive</h2>
+
+            <form id="testDriveForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectedCar">Select Your Car</label>
+                    <select id="selectedCar" required>
+                        <option value="">Choose a car</option>
+                        <option value="Lamborghini Huracan">Lamborghini Huracan</option>
+                        <option value="Ferrari 488 GTB">Ferrari 488 GTB</option>
+                        <option value="Porsche 911 Turbo S">Porsche 911 Turbo S</option>
+                        <option value="Mercedes AMG GT">Mercedes AMG GT</option>
+                        <option value="BMW M8 Competition">BMW M8 Competition</option>
+                        <option value="Audi R8">Audi R8</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="driveDate">Preferred Date</label>
+                    <input type="date" id="driveDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="driveTime">Preferred Time</label>
+                    <select id="driveTime" required>
+                        <option value="">Choose a time</option>
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                        <option value="06:00 PM">06:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Additional Message</label>
+                    <textarea id="message" rows="4" placeholder="Any additional requests?"></textarea>
+                </div>
+
+                <p class="finance-note">
+                    Demo booking form. No reservation will be submitted.
+                </p>
+
+                <button type="submit" id="bookBtn" class="btn gold">
+                    Book Test Drive
+                </button>
+
+                <p id="contactError"></p>
+
+            </form>
+
+            <div id="bookingSuccess" class="booking-success" style="display:none;">
+
+                <h2>Thank You for Your Interest!</h2>
+
+                <p id="bookingMessage"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <p class="eyebrow">THE AUTOLUX EXPERIENCE</p>
+    <h2>Why Visit Our Showroom?</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">◆</div>
+            <h3>Exclusive Collection</h3>
+            <p>Discover some of the world's most prestigious luxury vehicles.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">★</div>
+            <h3>Professional Service</h3>
+            <p>Receive personalized assistance from our dedicated team.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <h3>Test Drive Experience</h3>
+            <p>Experience the performance and comfort of your favorite car.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section cta">
+    <p class="eyebrow">FIND YOUR DREAM CAR</p>
+    <h2>LUXURY IS WAITING FOR YOU</h2>
+    <p>Explore our collection and start your AutoLux journey.</p>
+    <a href="cars.html" class="btn gold">Explore Cars</a>
+</section>
+
+<footer id="footer">
+    <h2>AUTO<span>LUX</span></h2>
+    <p>Experience Luxury, Performance and Elegance.</p>
+    <p>© 2026 AutoLux. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

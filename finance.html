@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Finance | AutoLux</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header id="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">AUTO<span>LUX</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html">Our Cars</a>
+            <a href="compare.html">Compare</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="finance.html">Finance</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<section class="page-hero">
+    <p class="eyebrow">FLEXIBLE FINANCING</p>
+    <h1>Drive Now. Pay Monthly.</h1>
+    <p>Find the perfect payment plan for your dream car.</p>
+</section>
+
+<section class="section">
+
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">PLAN YOUR PURCHASE</p>
+            <h2>Car Loan Calculator</h2>
+        </div>
+    </div>
+
+    <div class="finance-container">
+
+        <div class="finance-form">
+
+            <h2>Customize Your Plan</h2>
+
+            <div class="form-group">
+                <label for="financeCar">Select Your Car</label>
+                <select id="financeCar">
+                    <option value="280000">Lamborghini Huracan</option>
+                    <option value="310000">Ferrari 488 GTB</option>
+                    <option value="230000">Porsche 911 Turbo S</option>
+                    <option value="180000">Mercedes AMG GT</option>
+                    <option value="145000">BMW M8 Competition</option>
+                    <option value="165000">Audi R8</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="carPrice">Car Price ($)</label>
+                <input type="number" id="carPrice" value="280000" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="downPayment">Down Payment ($)</label>
+                <input type="number" id="downPayment" min="0" placeholder="Enter down payment" value="50000">
+            </div>
+
+            <div class="form-group">
+                <label for="interestRate">Annual Interest Rate (%)</label>
+                <input type="number" id="interestRate" min="0" max="100" step="0.1" value="5">
+            </div>
+
+            <div class="form-group">
+                <label for="loanDuration">Loan Duration</label>
+                <select id="loanDuration">
+                    <option value="12">1 Year</option>
+                    <option value="24">2 Years</option>
+                    <option value="36">3 Years</option>
+                    <option value="48">4 Years</option>
+                    <option value="60" selected>5 Years</option>
+                    <option value="72">6 Years</option>
+                </select>
+            </div>
+
+   <button type="button" id="calculateBtn" class="btn gold">
+                Calculate Payment
+            </button>
+
+            <button type="button" id="resetFinance" class="btn outline">
+                Reset
+            </button>
+
+            <p id="financeError"></p>
+
+        </div>
+
+        <div class="finance-result">
+
+            <p class="eyebrow">YOUR ESTIMATED PAYMENT</p>
+
+            <h2 id="monthlyPayment">$0.00</h2>
+
+            <p>Per Month</p>
+
+            <div class="result-row">
+                <span>Vehicle Price</span>
+                <strong id="resultPrice">$0.00</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Down Payment</span>
+                <strong id="resultDown">$0.00</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Loan Amount</span>
+                <strong id="loanAmount">$0.00</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Total Interest</span>
+                <strong id="totalInterest">$0.00</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Total Cost</span>
+                <strong id="totalCost">$0.00</strong>
+            </div>
+
+            <p class="finance-note">
+                These calculations are estimates for informational purposes only.
+            </p>
+
+            <a href="contact.html" class="btn gold">Contact Our Team</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <p class="eyebrow">AUTOLUX ADVANTAGES</p>
+    <h2>Why Choose Our Financing?</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">$</div>
+            <h3>Flexible Payments</h3>
+            <p>Choose a payment plan that fits your budget.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">%</div>
+            <h3>Transparent Costs</h3>
+            <p>Calculate your estimated interest and total cost before purchasing.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <h3>Easy Planning</h3>
+            <p>Compare different loan durations and down payments.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section cta">
+    <p class="eyebrow">YOUR NEXT JOURNEY</p>
+    <h2>MAKE YOUR DREAM A REALITY</h2>
+    <p>Discover our luxury vehicles and find your perfect match.</p>
+    <a href="cars.html" class="btn gold">Explore Cars</a>
+    <a href="contact.html" class="btn outline">Book a Test Drive</a>
+</section>
+<footer id="footer">
+    <h2>AUTO<span>LUX</span></h2>
+    <p>Experience Luxury, Performance and Elegance.</p>
+    <p>© 2026 AutoLux. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

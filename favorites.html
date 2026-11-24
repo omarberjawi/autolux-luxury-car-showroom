@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Favorites | AutoLux</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header id="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">AUTO<span>LUX</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html">Our Cars</a>
+            <a href="compare.html">Compare</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="finance.html">Finance</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<section class="page-hero">
+    <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+    <h1>My Favorites</h1>
+    <p>Keep all your dream cars in one place.</p>
+</section>
+
+<section class="section">
+
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">SAVED VEHICLES</p>
+            <h2>Your Favorite Cars</h2>
+        </div>
+        <p id="favoriteCount">0 Saved Vehicles</p>
+    </div>
+
+    <div id="emptyFavorites" class="empty-state">
+        <h2>♡</h2>
+        <h3>No Favorite Cars Yet</h3>
+        <p>Explore our collection and save the cars you love.</p>
+        <a href="cars.html" class="btn gold">Explore Cars</a>
+    </div>
+
+    <div class="car-grid" id="favoriteCars">
+
+        <div class="car-card" id="favorite1" style="display:none;">
+            <img src="images/lamborghini.jpg" alt="Lamborghini Huracan">
+            <div class="car-body">
+                <h3>Lamborghini Huracan</h3>
+                <p class="car-price">$280,000</p>
+                <p>2023 | 640 HP</p>
+                <a href="details.html?id=1" class="btn gold">View Details</a>
+                <button type="button" id="remove1" class="btn outline">Remove</button>
+            </div>
+        </div>
+
+        <div class="car-card" id="favorite2" style="display:none;">
+            <img src="images/ferrari.jpg" alt="Ferrari 488 GTB">
+            <div class="car-body">
+                <h3>Ferrari 488 GTB</h3>
+                <p class="car-price">$310,000</p>
+                <p>2022 | 661 HP</p>
+                <a href="details.html?id=2" class="btn gold">View Details</a>
+                <button type="button" id="remove2" class="btn outline">Remove</button>
+            </div>
+        </div>
+
+        <div class="car-card" id="favorite3" style="display:none;">
+            <img src="images/porsche.jpg" alt="Porsche 911 Turbo S">
+            <div class="car-body">
+                <h3>Porsche 911 Turbo S</h3>
+                <p class="car-price">$230,000</p>
+                <p>2024 | 640 HP</p>
+                <a href="details.html?id=3" class="btn gold">View Details</a>
+                <button type="button" id="remove3" class="btn outline">Remove</button>
+            </div>
+        </div>
+
+        <div class="car-card" id="favorite4" style="display:none;">
+            <img src="images/mercedes.webp" alt="Mercedes AMG GT">
+            <div class="car-body">
+                <h3>Mercedes AMG GT</h3>
+                <p class="car-price">$180,000</p>
+                <p>2024 | 577 HP</p>
+                <a href="details.html?id=4" class="btn gold">View Details</a>
+                <button type="button" id="remove4" class="btn outline">Remove</button>
+            </div>
+        </div>
+
+        <div class="car-card" id="favorite5" style="display:none;">
+            <img src="images/bmw.jpg" alt="BMW M8 Competition">
+            <div class="car-body">
+                <h3>BMW M8 Competition</h3>
+                <p class="car-price">$145,000</p>
+                <p>2023 | 617 HP</p>
+                <a href="details.html?id=5" class="btn gold">View Details</a>
+                <button type="button" id="remove5" class="btn outline">Remove</button>
+            </div>
+        </div>
+
+        <div class="car-card" id="favorite6" style="display:none;">
+            <img src="images/audi.jpg" alt="Audi R8">
+            <div class="car-body">
+                <h3>Audi R8</h3>
+                <p class="car-price">$165,000</p>
+                <p>2023 | 602 HP</p>
+                <a href="details.html?id=6" class="btn gold">View Details</a>
+                <button type="button" id="remove6" class="btn outline">Remove</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="favorite-actions">
+        <button type="button" id="clearFavorites" class="btn outline" style="display:none;">
+            Clear All Favorites
+        </button>
+    </div>
+
+</section>
+
+<section class="section cta">
+    <p class="eyebrow">YOUR DREAM CAR AWAITS</p>
+    <h2>READY TO MAKE A DECISION?</h2>
+    <p>Compare your favorite cars or calculate your monthly payments.</p>
+    <a href="compare.html" class="btn gold">Compare Cars</a>
+    <a href="finance.html" class="btn outline">Calculate Financing</a>
+</section>
+
+<footer id="footer">
+    <h2>AUTO<span>LUX</span></h2>
+    <p>Experience Luxury, Performance and Elegance.</p>
+    <p>© 2026 AutoLux. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

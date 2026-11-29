@@ -169,3 +169,103 @@ let cars = [
       "A modern supercar offering impressive speed and outstanding design.",
   },
 ];
+
+let favorites = [];
+let currentId = 1;
+
+function formatPrice(price) {
+  return "$" + price.toLocaleString("en-US");
+}
+
+function loadFavorites() {
+  try {
+    let saved = localStorage.getItem("favorites");
+
+    if (saved) {
+      favorites = JSON.parse(saved);
+    }
+
+    if (!Array.isArray(favorites)) {
+      favorites = [];
+    }
+  } catch (error) {
+    favorites = [];
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+  } catch (error) {
+    alert("Unable to save favorites");
+  }
+}
+
+function toggleFavorite(id) {
+  let index = favorites.indexOf(id);
+
+  if (index === -1) {
+    favorites.push(id);
+  } else {
+    favorites.splice(index, 1);
+  }
+
+  saveFavorites();
+  updateFavoriteButtons();
+}
+
+function updateFavoriteButtons() {
+  for (let i = 0; i < favoriteBtns.length; i++) {
+    let id = Number(favoriteBtns[i].dataset.id);
+
+    if (favorites.includes(id)) {
+      favoriteBtns[i].textContent = "♥️ Saved";
+      favoriteBtns[i].classList.add("active");
+    } else {
+      favoriteBtns[i].textContent = "♡ Favorite";
+      favoriteBtns[i].classList.remove("active");
+    }
+  }
+
+  if (addFavorite) {
+    if (favorites.includes(currentId)) {
+      addFavorite.textContent = "♥️ Saved";
+      addFavorite.classList.add("active");
+    } else {
+      addFavorite.textContent = "♡ Add to Favorites";
+      addFavorite.classList.remove("active");
+    }
+  }
+}
+
+function filterCars() {
+  let cards = allCars.querySelectorAll(".car-card");
+  let search = searchCar.value.toLowerCase();
+  let brand = brandFilter.value.toLowerCase();
+  let price = priceFilter.value;
+  let count = 0;
+
+  for (let i = 0; i < cards.length; i++) {
+    let name = cards[i].querySelector("h3").textContent.toLowerCase();
+    let carBrand = cards[i].dataset.brand.toLowerCase();
+    let carPrice = Number(cards[i].dataset.price);
+
+    let matchSearch = name.includes(search);
+    let matchBrand = brand === "all" || brand === carBrand;
+    let matchPrice = price === "all" || carPrice <= Number(price);
+
+    if (matchSearch && matchBrand && matchPrice) {
+      cards[i].style.display = "";
+      count++;
+    } else {
+      cards[i].style.display = "none";
+    }
+  }
+  carCount.textContent = count + " Vehicles Available";
+
+  if (count === 0) {
+    noResults.style.display = "block";
+  } else {
+    noResults.style.display = "none";
+  }
+}

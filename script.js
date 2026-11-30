@@ -269,3 +269,66 @@ function filterCars() {
     noResults.style.display = "none";
   }
 }
+function sortCollection(){
+    let cards=Array.from(allCars.querySelectorAll(“.car-card”));
+
+    cards.sort(function(a,b){
+        if(sortCars.value===“low”){
+            return Number(a.dataset.price)-Number(b.dataset.price);
+        }
+
+        if(sortCars.value===“high”){
+            return Number(b.dataset.price)-Number(a.dataset.price);
+        }
+
+        if(sortCars.value===“newest”){
+            return Number(b.dataset.year)-Number(a.dataset.year);
+        }
+      if(sortCars.value===“power”){
+            return Number(b.dataset.hp)-Number(a.dataset.hp);
+        }
+
+        return Number(adatasetid)-Number(bdatasetid);
+    });
+
+    for(let i=0;i<cards.length;i++){
+        allCars.appendChild(cards[i]);
+    }
+}
+
+function showDetails(){
+    let params=new URLSearchParams(window.location.search);
+    let id=Number(params.get(“id”));
+
+    if(id<1||id>6||!Number.isInteger(id)){
+        id=1;
+    }
+
+    currentId=id;
+
+    let car=cars[id-1];
+  detailBrand.textContent=car.brand;
+    detailName.textContent=car.name;
+    detailPrice.textContent=formatPrice(car.price);
+    detailDescription.textContent=car.description;
+    detailYear.textContent=car.year;
+    detailHp.textContent=car.hp+” HP”;
+    detailEngine.textContent=car.engine;
+    detailSpeed.textContent=car.speed+” km/h”;
+    detailTransmission.textContent=car.transmission;
+    detailFuel.textContent=car.fuel;
+
+    let images=[detailImage,image2,image3,image4,image5,image6];
+
+    for(let i=0;i<images.length;i++){
+        if(images[i]){
+            images[i].style.display=“none”;
+        }
+    }
+
+    if(images[id-1]){
+        images[id-1].style.display=“block”;
+    }
+
+    updateFavoriteButtons();
+}

@@ -270,25 +270,26 @@ function filterCars() {
   }
 }
 function sortCollection(){
-    let cards=Array.from(allCars.querySelectorAll(“.car-card”));
+    let cards=Array.from(allCars.querySelectorAll(".car-card"));
 
     cards.sort(function(a,b){
-        if(sortCars.value===“low”){
+        if(sortCars.value==="low"){
             return Number(a.dataset.price)-Number(b.dataset.price);
         }
 
-        if(sortCars.value===“high”){
+        if(sortCars.value==="high"){
             return Number(b.dataset.price)-Number(a.dataset.price);
         }
 
-        if(sortCars.value===“newest”){
+        if(sortCars.value==="newest"){
             return Number(b.dataset.year)-Number(a.dataset.year);
         }
-      if(sortCars.value===“power”){
+
+        if(sortCars.value==="power"){
             return Number(b.dataset.hp)-Number(a.dataset.hp);
         }
 
-        return Number(adatasetid)-Number(bdatasetid);
+        return Number(a.dataset.id)-Number(b.dataset.id);
     });
 
     for(let i=0;i<cards.length;i++){
@@ -298,7 +299,7 @@ function sortCollection(){
 
 function showDetails(){
     let params=new URLSearchParams(window.location.search);
-    let id=Number(params.get(“id”));
+    let id=Number(params.get("id"));
 
     if(id<1||id>6||!Number.isInteger(id)){
         id=1;
@@ -307,14 +308,15 @@ function showDetails(){
     currentId=id;
 
     let car=cars[id-1];
-  detailBrand.textContent=car.brand;
+
+    detailBrand.textContent=car.brand;
     detailName.textContent=car.name;
     detailPrice.textContent=formatPrice(car.price);
     detailDescription.textContent=car.description;
     detailYear.textContent=car.year;
-    detailHp.textContent=car.hp+” HP”;
+    detailHp.textContent=car.hp+" HP";
     detailEngine.textContent=car.engine;
-    detailSpeed.textContent=car.speed+” km/h”;
+    detailSpeed.textContent=car.speed+" km/h";
     detailTransmission.textContent=car.transmission;
     detailFuel.textContent=car.fuel;
 
@@ -322,13 +324,69 @@ function showDetails(){
 
     for(let i=0;i<images.length;i++){
         if(images[i]){
-            images[i].style.display=“none”;
+            images[i].style.display="none";
         }
     }
 
     if(images[id-1]){
-        images[id-1].style.display=“block”;
+        images[id-1].style.display="block";
     }
 
     updateFavoriteButtons();
+}
+
+function compareCars(){
+    let id1=Number(firstCar.value);
+    let id2=Number(secondCar.value);
+
+    if(id1===id2){
+        alert("Please select two different cars");
+        return;
+    }
+
+    let car1=cars[id1-1];
+    let car2=cars[id2-1];
+
+    firstName.textContent=car1.name;
+    secondName.textContent=car2.name;
+
+    firstPrice.textContent=formatPrice(car1.price);
+    secondPrice.textContent=formatPrice(car2.price);
+
+    firstTableName.textContent=car1.name;
+    secondTableName.textContent=car2.name;
+
+    firstYear.textContent=car1.year;
+    secondYear.textContent=car2.year;
+
+    firstHp.textContent=car1.hp+" HP";
+    secondHp.textContent=car2.hp+" HP";
+
+    firstEngine.textContent=car1.engine;
+    secondEngine.textContent=car2.engine;
+
+    firstSpeed.textContent=car1.speed+" km/h";
+    secondSpeed.textContent=car2.speed+" km/h";
+
+    firstTransmission.textContent=car1.transmission;
+    secondTransmission.textContent=car2.transmission;
+
+    firstFuel.textContent=car1.fuel;
+    secondFuel.textContent=car2.fuel;
+
+    for(let i=1;i<=6;i++){
+        let img1=document.getElementById("firstImage"+i);
+        let img2=document.getElementById("secondImage"+i);
+
+        if(img1){
+            img1.style.display="none";
+        }
+
+        if(img2){
+            img2.style.display="none";
+        }
+    }
+
+    document.getElementById("firstImage"+id1).style.display="block";
+    document.getElementById("secondImage"+id2).style.display="block";
 }

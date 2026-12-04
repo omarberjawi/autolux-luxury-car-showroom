@@ -390,4 +390,3 @@ function compareCars(){
     document.getElementById("firstImage"+id1).style.display="block";
     document.getElementById("secondImage"+id2).style.display="block";
 }
-// test

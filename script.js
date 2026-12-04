@@ -390,3 +390,209 @@ function compareCars(){
     document.getElementById("firstImage"+id1).style.display="block";
     document.getElementById("secondImage"+id2).style.display="block";
 }
+function showFavorites(){
+    for(let i=1;i<=6;i++){
+        let card=document.getElementById("favorite"+i);
+
+        if(favorites.includes(i)){
+            card.style.display="block";
+        }
+        else{
+            card.style.display="none";
+        }
+    }
+
+    favoriteCount.textContent=favorites.length+" Saved Vehicles";
+
+    if(favorites.length===0){
+        emptyFavorites.style.display="block";
+        clearFavorites.style.display="none";
+    }
+    else{
+        emptyFavorites.style.display="none";
+        clearFavorites.style.display="inline-block";
+    }
+}
+
+function removeFavorite(id){
+    let index=favorites.indexOf(id);
+
+    if(index!==-1){
+        favorites.splice(index,1);
+    }
+
+    saveFavorites();
+    showFavorites();
+}
+
+function removeAllFavorites(){
+    favorites=[];
+    saveFavorites();
+    showFavorites();
+}
+
+function updatePrice(){
+    carPrice.value=financeCar.value;
+}
+
+function calculateFinance(){
+    let price=Number(carPrice.value);
+    let down=Number(downPayment.value);
+    let rate=Number(interestRate.value);
+    let months=Number(loanDuration.value);
+
+    financeError.textContent="";
+
+    if(downPayment.value===""||interestRate.value===""){
+        financeError.textContent="Please fill in all fields";
+        return;
+    }
+
+    if(down<0||down>price){
+        financeError.textContent="Invalid down payment";
+        return;
+    }
+
+    if(rate<0||rate>100){
+        financeError.textContent="Invalid interest rate";
+        return;
+    }
+
+    let loan=price-down;
+    let monthlyRate=rate/1200;
+    let monthly=0;
+
+    if(monthlyRate===0){
+        monthly=loan/months;
+    }
+    else{
+        monthly=loan*monthlyRate/
+        (1-Math.pow(1+monthlyRate,-months));
+    }
+
+    let interest=monthly*months-loan;
+    let total=monthly*months+down;
+
+    monthlyPayment.textContent="$"+monthly.toFixed(2);
+    resultPrice.textContent=formatPrice(price);
+    resultDown.textContent=formatPrice(down);
+    loanAmount.textContent=formatPrice(loan);
+    totalInterest.textContent="$"+interest.toFixed(2);
+    totalCost.textContent="$"+total.toFixed(2);
+}
+
+function resetCalculator(){
+    financeCar.value="280000";
+    carPrice.value=280000;
+    downPayment.value=50000;
+    interestRate.value=5;
+    loanDuration.value="60";
+
+    calculateFinance();
+}
+                                                                                                                                                                     
+function bookTestDrive(event){
+    event.preventDefault();
+
+    contactError.textContent="";
+
+    let name=fullName.value.trim();
+    let phoneNumber=phone.value.trim();
+
+    if(name===""||email.value===""||phoneNumber===""){
+        contactError.textContent="Please fill in all required fields";
+        return;
+    }
+
+    if(!/^\+?[0-9\s-]+$/.test(phoneNumber)){
+        contactError.textContent="Enter a valid phone number";
+        return;
+    }
+
+    let today=new Date();
+    today.setHours(0,0,0,0);
+
+    let date=new Date(driveDate.value+"T00:00:00");
+
+    if(date<today){
+        contactError.textContent="Please select a valid date";
+        return;
+    }
+
+    if(date.getDay()===0){
+        contactError.textContent="Our showroom is closed on Sunday";
+        return;
+    }
+
+    bookingMessage.textContent=
+        "Thank you, "+name+"!\n\n"+
+        "Selected Vehicle: "+selectedCar.value+"\n"+
+        "Preferred Date: "+driveDate.value+"\n"+
+        "Preferred Time: "+driveTime.value;
+
+    testDriveForm.style.display="none";
+    bookingSuccess.style.display="block";
+}
+
+loadFavorites();
+
+for(let i=0;i<favoriteBtns.length;i++){
+    favoriteBtns[i].addEventListener("click",function(){
+        let id=Number(favoriteBtns[i].dataset.id);
+        toggleFavorite(id);
+    });
+}
+
+if(allCars){
+    searchCar.addEventListener("input",filterCars);
+    brandFilter.addEventListener("change",filterCars);
+    priceFilter.addEventListener("change",filterCars);
+    sortCars.addEventListener("change",sortCollection);
+
+    filterCars();
+}
+
+if(detailName){
+    showDetails();
+
+    addFavorite.addEventListener("click",function(){
+        toggleFavorite(currentId);
+    });
+}
+
+if(compareBtn){
+    compareBtn.addEventListener("click",compareCars);
+    compareCars();
+}
+
+if(favoriteCars){
+    showFavorites();
+
+    for(let i=1;i<=6;i++){
+        let removeBtn=document.getElementById("remove"+i);
+
+        removeBtn.addEventListener("click",function(){
+            removeFavorite(i);
+        });
+    }
+
+    clearFavorites.addEventListener("click",removeAllFavorites);
+}
+
+if(calculateBtn){
+    financeCar.addEventListener("change",function(){
+        updatePrice();
+        calculateFinance();
+    });
+
+    calculateBtn.addEventListener("click",calculateFinance);
+    resetFinance.addEventListener("click",resetCalculator);
+
+    calculateFinance();
+}
+
+if(testDriveForm){
+    testDriveForm.addEventListener("submit",bookTestDrive);
+}
+
+updateFavoriteButtons();
